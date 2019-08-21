@@ -178,7 +178,7 @@ Bump to the release version and create the final git tag:
 
 ```sh
 $ git checkout branch-0.X
-$ git version minor
+$ npm version minor
 $ git push origin branch-0.X
 $ git push origin v0.X.0
 ```
