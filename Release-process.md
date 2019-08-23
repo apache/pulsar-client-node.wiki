@@ -62,7 +62,7 @@ https://pulsar.apache.org/docs/en/client-libraries-cpp/
 
 Install dependent npm modules and build Pulsar Node.js client:
 ```sh
-$ npm install
+$ npm ci
 ```
 
 After the build, inspect the artifacts:
