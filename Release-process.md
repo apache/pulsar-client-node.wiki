@@ -89,11 +89,61 @@ $ bin/pulsar standalone
 
 # Open a new terminal and subscribe my-topic
 $ cd /path/to/pulsar-client-node
-$ node examples/consumer.js
+$ node consumer.js
+
+###### consumer.js example ######
+const Pulsar = require('./index.js');
+
+(async () => {
+  const client = new Pulsar.Client({
+    serviceUrl: 'pulsar://localhost:6650',
+  });
+
+  const consumer = await client.subscribe({
+    topic: 'persistent://public/default/my-topic',
+    subscription: 'sub1',
+  });
+
+  for (let i = 0; i < 10; i += 1) {
+    const msg = await consumer.receive();
+    console.log(msg.getData().toString());
+    consumer.acknowledge(msg);
+  }
+
+  await consumer.close();
+  await client.close();
+})();
+#################################
 
 # Open another new terminal to produce messages into my-topic
 $ cd /path/to/pulsar-client-node
-$ node examples/producer.js
+$ node producer.js
+
+###### producer.js example ######
+const Pulsar = require('./index.js');
+
+(async () => {
+  const client = new Pulsar.Client({
+    serviceUrl: 'pulsar://localhost:6650',
+  });
+
+  const producer = await client.createProducer({
+    topic: 'persistent://public/default/my-topic',
+  });
+
+  for (let i = 0; i < 10; i += 1) {
+    const msg = `my-message-${i}`;
+    producer.send({
+      data: Buffer.from(msg),
+    });
+    console.log(`Sent message: ${msg}`);
+  }
+  await producer.flush();
+
+  await producer.close();
+  await client.close();
+})();
+#################################
 ```
 
 #### 4. Publish the release candidate package
