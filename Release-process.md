@@ -3,20 +3,29 @@ This page contains instructions for Pulsar committers on how to perform a releas
 ## Making the release
 
 The steps for releasing are as follows:
-
-1. Create the release branch
-2. Update package version and tag
-3. Build and inspect the artifacts
-4. Publish the release candidate package
-5. Move master branch to next version
-6. Run the vote
-7. Promote the release
-8. Update release notes
-9. Announce the release
+1. Check and Add TypeScript Types
+2. Create the release branch
+3. Update package version and tag
+4. Build and inspect the artifacts
+5. Publish the release candidate package
+6. Move master branch to next version
+7. Write release notes
+8. Run the vote
+9. Promote the release
+10. Update release notes
+11. Announce the release
 
 ## Steps in detail
 
-#### 1. Create the release branch
+#### 1. Check and Add TypeScript Types
+
+In order to use added features and options in TypeScript code, we need to add their type definitions.
+
+Check if there are any Pull Requests with the `types-required` label or not.
+If yes, add their type definitions.
+If no, we can then proceed to next step.
+
+#### 2. Create the release branch
 
 We are going to create a branch from `master` to `branch-1.X` where the tag will be generated
 and where new fixes will be applied as part of the maintenance for the release.
@@ -38,7 +47,7 @@ $ cd pulsar-client-node
 $ git checkout -b branch-1.X origin/master
 ```
 
-#### 2. Update package version and tag
+#### 3. Update package version and tag
 
 During the release process, we are going to initially create "candidate" tags:
 ```sh
@@ -55,7 +64,7 @@ $ git push origin branch-1.X
 $ git push origin v1.X.0-rc.1
 ```
 
-#### 3. Build and inspect the artifacts
+#### 4. Build and inspect the artifacts
 
 If you haven't done it, install the Pulsar C++ client according to the following document:
 https://pulsar.apache.org/docs/en/client-libraries-cpp/
@@ -146,7 +155,7 @@ const Pulsar = require('./index.js');
 #################################
 ```
 
-#### 4. Publish the release candidate package
+#### 5. Publish the release candidate package
 
 Create or verify a user account in the npm registry:
 ```sh
@@ -165,7 +174,7 @@ $ npm publish
 If you don't have permission to publish `pulsar-client` to the npm registry,
 ask other committers to grant that permission.
 
-#### 5. Move master branch to next version
+#### 6. Move master branch to next version
 
 We need to move master version to next iteration `X + 1`.
 
@@ -177,7 +186,7 @@ $ npm version preminor --preid=rc
 Since this needs to be merged in `master`, we need to follow the regular process
 and create a Pull Request on GitHub.
 
-#### 5. Write release notes
+#### 7. Write release notes
 
 Check the milestone in GitHub associated with the release.
 https://github.com/apache/pulsar-client-node/milestones?closed=1
@@ -186,7 +195,7 @@ In the release item, add the list of most important changes that happened in the
 and a link to the associated milestone, with the complete list of all the changes.
 https://github.com/apache/pulsar-client-node/releases
 
-#### 6. Run the vote
+#### 8. Run the vote
 
 Send an email on the Pulsar Dev mailing list:
 
@@ -222,7 +231,7 @@ vote as well.
 
 If the release is approved here, we can then proceed to next step.
 
-#### 7. Promote the release
+#### 9. Promote the release
 
 Bump to the release version and create the final git tag:
 
@@ -238,12 +247,12 @@ Publish the package to the npm registry:
 $ npm publish
 ```
 
-#### 8. Update release notes
+#### 10. Update release notes
 
 Add the release notes there:
 https://github.com/apache/pulsar-client-node/releases
 
-#### 9. Announce the release
+#### 11. Announce the release
 
 Once the release artifact is available in the npm registry, we need to announce the release.
 
