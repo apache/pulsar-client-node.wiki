@@ -22,7 +22,7 @@ The steps for releasing are as follows:
 In order to use added features and options in TypeScript code, we need to add their type definitions.
 
 Check if there are any Pull Requests with the `types-required` label or not.
-If yes, add their type definitions.
+If yes, add their type definitions (e.g. https://github.com/apache/pulsar-client-node/pull/157).
 If no, we can then proceed to next step.
 
 #### 2. Create the release branch
