@@ -9,11 +9,12 @@ The steps for releasing are as follows:
 4. Build and inspect the artifacts
 5. Publish the release candidate package
 6. Move master branch to next version
-7. Write release notes
-8. Run the vote
-9. Promote the release
-10. Update release notes
-11. Announce the release
+7. Sign and stage the artifacts
+8. Write release notes
+9. Run the vote
+10. Promote the release
+11. Update release notes
+12. Announce the release
 
 ## Steps in detail
 
@@ -186,7 +187,30 @@ $ npm version preminor --preid=rc
 Since this needs to be merged in `master`, we need to follow the regular process
 and create a Pull Request on GitHub.
 
-#### 7. Write release notes
+#### 7. Sign and stage the artifacts
+
+The src artifact need to be signed and uploaded to the dist SVN repository for staging. See [here](https://github.com/apache/pulsar/wiki/Create-GPG-keys-to-sign-release-artifacts) for how to setup gpg.
+
+```sh
+$ cd /path/to/anydir
+
+$ svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-node pulsar-dist-dev
+$ cd pulsar-dist-dev
+
+$ svn mkdir pulsar-client-node-1.X.0-candidate-1
+$ cd pulsar-client-node-1.X.0-candidate-1
+
+$ curl -L -O https://github.com/apache/pulsar-client-node/archive/refs/tags/v1.X.0-rc.1.tar.gz
+
+$ FILE=v1.X.0-rc.1.tar.gz
+$ gpg --armor --detach-sign --output $FILE.asc $FILE
+$ shasum -a 512 $FILE > $FILE.sha512
+
+$ svn add *
+$ svn ci -m 'Staging artifacts and signature for Pulsar Node.js client release 1.X.0-candidate-1'
+```
+
+#### 8. Write release notes
 
 Check the milestone in GitHub associated with the release.
 https://github.com/apache/pulsar-client-node/milestones?closed=1
@@ -195,7 +219,7 @@ In the release item, add the list of most important changes that happened in the
 and a link to the associated milestone, with the complete list of all the changes.
 https://github.com/apache/pulsar-client-node/releases
 
-#### 8. Run the vote
+#### 9. Run the vote
 
 Send an email on the Pulsar Dev mailing list:
 
@@ -203,16 +227,30 @@ Send an email on the Pulsar Dev mailing list:
 To: dev@pulsar.apache.org
 Subject: [VOTE] Pulsar Node.js Client Release 1.X.0 Candidate 1
 
+Hi everyone,
+Please review and vote on the release candidate #1 for the version 1.X.0, as follows:
+[ ] +1, Approve the release
+[ ] -1, Do not approve the release (please provide specific comments)
+
 This is the first release candidate for Apache Pulsar Node.js client, version 1.X.0.
 
 It fixes the following issues:
 https://github.com/apache/pulsar-client-node/milestone/1?closed=1
 
-*** Please download, test and vote on this release. This vote will stay open
-for at least 72 hours ***
+Please download the source files and review this release candidate:
+- Review release notes
+- Download the source package (verify shasum and asc) and follow the README.md to build and run the Pulsar Node.js client.
 
-Note that we are voting upon the source (tag), the npm package is provided
-for convenience.
+The vote will be open for at least 72 hours. It is adopted by majority approval, with at least 3 PMC affirmative votes.
+
+Source files:
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-node/pulsar-client-node-1.X.0-candidate-1/
+
+Pulsar's KEYS file containing PGP keys we use to sign the release:
+https://dist.apache.org/repos/dist/dev/pulsar/KEYS
+
+SHA-512 checksum:
+5f6c7e1a096a3ae66eee71c552af89532ed86bf94da3f3d49836c080426ee5dcaabeda440a989d51772d2e67e2dca953eeee9ea83cfbc7c2a0847a0ec04b310f  v1.X.0-rc.1.tar.gz
 
 The tag to be voted upon:
 v1.X.0-rc.1
@@ -220,9 +258,6 @@ https://github.com/apache/pulsar-client-node/releases/tag/v1.X.0-rc.1
 
 The npm package:
 https://www.npmjs.com/package/pulsar-client/v/1.X.0-rc.1
-
-Please download the source files, and follow the README to build
-and run the Pulsar Node.js client.
 ```
 
 The vote should be open for at least 72 hours (3 days). Votes from Pulsar PMC members
@@ -231,7 +266,7 @@ vote as well.
 
 If the release is approved here, we can then proceed to next step.
 
-#### 9. Promote the release
+#### 10. Promote the release
 
 Bump to the release version and create the final git tag:
 
@@ -247,12 +282,36 @@ Publish the package to the npm registry:
 $ npm publish
 ```
 
-#### 10. Update release notes
+Promote the artifacts on the release location (need PMC permissions):
+```sh
+$ cd /path/to/anydir
+
+$ svn co https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-node pulsar-dist-release
+$ cd pulsar-dist-release
+
+$ svn mkdir pulsar-client-node-1.X.0
+$ cd pulsar-client-node-1.X.0
+
+$ curl -L -O https://github.com/apache/pulsar-client-node/archive/refs/tags/v1.X.0.tar.gz
+
+$ FILE=v1.X.0.tar.gz
+$ gpg --armor --detach-sign --output $FILE.asc $FILE
+$ shasum -a 512 $FILE > $FILE.sha512
+
+$ svn add *
+$ svn ci -m 'Release Pulsar Node.js client 1.X.0'
+
+# Remove the old releases (if any)
+# We only need the latest release there, older releases are available through the Apache archive
+$ svn rm https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-node/pulsar-client-node-0.X.0
+```
+
+#### 11. Update release notes
 
 Add the release notes there:
 https://github.com/apache/pulsar-client-node/releases
 
-#### 11. Announce the release
+#### 12. Announce the release
 
 Once the release artifact is available in the npm registry, we need to announce the release.
 
