@@ -253,7 +253,7 @@ Create the final git tag:
 ```sh
 $ git checkout branch-1.X
 $ export GPG_TTY=$(tty)
-$ git tag -u $USER@apache.org v0.X.0 -m 'Release v0.X.0'
+$ git tag -u $USER@apache.org v1.X.0 -m 'Release v1.X.0'
 $ git push origin v1.X.0
 ```
 
