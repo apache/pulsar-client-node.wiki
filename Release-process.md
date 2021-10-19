@@ -276,8 +276,8 @@ $ npm publish
 Promote the artifacts on the release location (need PMC permissions):
 ```sh
 $ svn mv -m 'Release Pulsar Node.js client 1.X.0' \
-  https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-node-1.X.0-candidate-1 \
-  https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-node-1.X.0
+  https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-node/pulsar-client-node-1.X.0-candidate-1 \
+  https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-node/pulsar-client-node-1.X.0
 
 # Remove the old releases (if any)
 # We only need the latest release there, older releases are available through the Apache archive
