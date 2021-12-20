@@ -281,7 +281,8 @@ $ svn mv -m 'Release Pulsar Node.js client 1.X.0' \
 
 # Remove the old releases (if any)
 # We only need the latest release there, older releases are available through the Apache archive
-$ svn rm https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-node/pulsar-client-node-0.X.0
+$ svn rm -m 'Remove the old release' \
+  https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-node/pulsar-client-node-1.Y.0
 ```
 
 #### 10. Update release notes
