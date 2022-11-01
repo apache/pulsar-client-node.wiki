@@ -186,8 +186,9 @@ $ cd pulsar-client-node-1.X.0-candidate-1
 
 $ mv /path/to/pulsar-client-node/pulsar-client-node-1.X.0.tar.gz .
 
+# Sign. (USER-ID is ID of the key to sign)
 $ FILE=pulsar-client-node-1.X.0.tar.gz
-$ gpg --armor --detach-sign --output $FILE.asc $FILE
+$ gpg --armor --detach-sign --local-user USER-ID --output $FILE.asc $FILE
 $ shasum -a 512 $FILE > $FILE.sha512
 
 $ svn add *
