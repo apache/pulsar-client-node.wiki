@@ -1,3 +1,9 @@
+**This document is outdated.**
+
+**See current release process: https://github.com/apache/pulsar-client-node/blob/master/docs/release-process.md**
+
+---
+
 This page contains instructions for Pulsar committers on how to perform a release.
 
 ## Making the release
